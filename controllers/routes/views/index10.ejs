@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Índice Habitaciones (XX = 10)</title>
+</head>
+<body>
+  <h1>Habitaciones</h1>
+  <a href="/habitaciones/create">Crear nueva habitación</a>
+
+  <table border="1" cellpadding="6" cellspacing="0" style="margin-top:10px">
+    <thead>
+      <tr><th>ID</th><th>No. Habitación</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      <% if (habitaciones.length === 0) { %>
+        <tr><td colspan="3">No hay habitaciones</td></tr>
+      <% } else { %>
+        <% habitaciones.forEach(h => { %>
+          <tr>
+            <td><%= h.id %></td>
+            <td><%= h.noHabitacion %></td>
+            <td><a href="/habitaciones/<%= h.id %>">Ver</a></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
